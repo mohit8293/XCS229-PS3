@@ -28,8 +28,29 @@ counter-example.
 \begin{enumerate}
 
 \item \points{2a} $K(x,z) = K_1(x,z) + K_2(x,z)$
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_2a(.*?)% <SCPD_SUBMISSION_TAG>_2a', f.read(), re.DOTALL)).group(1))
+🐍
+
+
 \item \points{2b} $K(x,z) = K_1(x,z) - K_2(x,z)$
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_2b(.*?)% <SCPD_SUBMISSION_TAG>_2b', f.read(), re.DOTALL)).group(1))
+🐍
+
+
 \item \points{2c} $K(x,z) = a K_1(x,z)$
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_2c(.*?)% <SCPD_SUBMISSION_TAG>_2c', f.read(), re.DOTALL)).group(1))
+🐍
+
 \item \points{2d} $K(x,z) = -a K_1(x,z)$
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_2d(.*?)% <SCPD_SUBMISSION_TAG>_2d', f.read(), re.DOTALL)).group(1))
+🐍
 
 \end{enumerate}
