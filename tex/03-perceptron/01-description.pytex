@@ -16,11 +16,19 @@ taken care of.] Your description should specify:
     $\theta^{(0)} = 0$ is represented (note that $\theta^{(i)}$ is
     now a vector whose dimension is the same as the feature vectors
     $\phi(x)$);
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_3ai(.*?)% <SCPD_SUBMISSION_TAG>_3ai', f.read(), re.DOTALL)).group(1))
+🐍
   \item \points{3aii} How you will efficiently make a prediction on a 
   new input
     $x^{(i+1)}$.  I.e., how you will compute
     $h_{\theta^{(i)}}(x^{(i+1)}) = g({\theta^{(i)}}^T \phi(x^{(i+1)}))$,
     using your representation of $\theta^{(i)}$; and
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_3aii(.*?)% <SCPD_SUBMISSION_TAG>_3aii', f.read(), re.DOTALL)).group(1))
+🐍
   \item \points{3aiii} How you will modify the update rule given above 
   to perform an
   update to $\theta$ on a new training example $(x^{(i+1)}, y^{(i+1)})$;
@@ -30,4 +38,8 @@ taken care of.] Your description should specify:
   \theta^{(i+1)} :=
 	  \theta^{(i)} + \alpha (y^{(i+1)} - h_{\theta^{(i)}}(x^{(i+1)})) \phi(x^{(i+1)})
   \end{equation*}
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_3aiii(.*?)% <SCPD_SUBMISSION_TAG>_3aiii', f.read(), re.DOTALL)).group(1))
+🐍
 \end{enumerate}
