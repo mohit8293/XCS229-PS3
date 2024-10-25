@@ -13,7 +13,6 @@ def initial_state():
     Returns:
         Returns list to contain the initial state of the perceptron
 
-    Hint: perceptron is a batch learner
     """
     # *** START CODE HERE ***
     # *** END CODE HERE ***
