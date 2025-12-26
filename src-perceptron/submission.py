@@ -15,7 +15,13 @@ def initial_state():
 
     """
     # *** START CODE HERE ***
-    # *** END CODE HERE ***
+    #global train_x
+    #state = np.zeros(train_x.shape[1])
+    state = []
+    #state = np.zeros(1)
+     
+    return state
+# *** END CODE HERE ***:
     pass
 
 
@@ -33,6 +39,17 @@ def predict(state, kernel, x_i):
         Returns the prediction (i.e 0 or 1)
     """
     # *** START CODE HERE ***
+    theta = 0
+    for y_j, x_j in state:
+        theta += y_j * kernel(x_j, x_i)
+    return sign(theta)
+    #p = 
+    #theta = 0
+    #for i,j in state:
+    #    k = kernel(x,x_i)
+    #    theta = theta + (y * k)
+    #p = sign(theta)
+    #return p
     # *** END CODE HERE ***
     pass
 
@@ -49,6 +66,22 @@ def update_state(state, kernel, learning_rate, x_i, y_i):
         y_i: A 0 or 1 indicating the label for a single instance
     """
     # *** START CODE HERE ***
+    prediction = predict(state, kernel, x_i)
+    beta = learning_rate * (y_i - prediction)
+    state.append((beta, x_i))
+    #p = predict(state, kernel, x_i)
+    #k = kernel(x_i,y_i)
+    #beta = np.zeros(x_i.shape[0])
+    #for y,x in state:
+    #    k = kernel(x,x_i)
+    #    theta = theta + (y * k)
+    #p = sign(theta)
+    #p = predict(state, kernel, x_i)
+    #if p != y_i:
+    #    state.append(p, x_i) 
+    #s = np.dot(k,beta)
+    #beta = beta + learning_rate * (y_i - sign(s) )
+    #state.append(y_i,beta)
     # *** END CODE HERE ***
     pass
 

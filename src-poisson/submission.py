@@ -62,6 +62,22 @@ class PoissonRegression:
             y: Training example labels. Shape (n_examples,).
         """
         # *** START CODE HERE ***
+        if self.theta is None:
+            theta = np.zeros(x.shape[1])
+        i = 0
+        for i in range(self.max_iter):    
+            prev_theta = theta
+            g_z = np.exp(x.dot(theta))
+            g_z_d = np.dot(x.T ,g_z - y)
+            #MSg_z_d = g_z.dot(1 - g_z)
+            delta = g_z_d
+            theta = theta - (self.step_size * delta)
+            print(prev_theta , theta, delta)
+            if np.linalg.norm(prev_theta - theta) < self.eps:
+                print('Converged in %d iterations' % i , theta)
+                self.theta = theta
+                return self.theta
+        
         # *** END CODE HERE ***
 
     def predict(self, x):
@@ -74,6 +90,8 @@ class PoissonRegression:
             Floating-point prediction for each input, shape (n_examples,).
         """
         # *** START CODE HERE ***
+        g_z = np.exp(x.dot(self.theta))
+        return g_z
         # *** END CODE HERE ***
 
 if __name__ == '__main__':
